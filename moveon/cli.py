@@ -9,7 +9,7 @@ from pathlib import Path
 from moveon import __version__
 from moveon import backup as backups
 from moveon.app import interactive, perform_move, perform_undo
-from moveon.browsers import KNOWN_BROWSERS, Browser
+from moveon.browsers import KNOWN_BROWSERS, SYSTEM, Browser
 from moveon.dialogs import Cancelled, TerminalDialogs, get_dialogs
 from moveon.migrate import STEPS, STEP_KEYS
 
@@ -25,6 +25,8 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--backup-dir", type=Path, default=backups.DEFAULT_ROOT,
                    help=f"where backups go (default: {backups.DEFAULT_ROOT})")
     p.add_argument("--no-gui", action="store_true", help="ask questions in the terminal instead of dialogs")
+    p.add_argument("--classic", action="store_true", help="use simple dialogs instead of the MoveON window")
+    p.add_argument("--ui", action="store_true", help="open the MoveON app in your web browser (Windows/Linux)")
     sub = p.add_subparsers(dest="command")
 
     sub.add_parser("list", help="show profiles and what MoveON can move")
@@ -73,6 +75,9 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         if args.command is None:
+            if (SYSTEM == "Darwin" or args.ui) and not (args.classic or args.no_gui):
+                from moveon.ui import serve
+                return serve(args.backup_dir, args.browser, window=SYSTEM == "Darwin")
             return interactive(browser, get_dialogs(gui=not args.no_gui), args.backup_dir)
 
         if not browser.exists():

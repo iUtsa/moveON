@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5bf7"/><stop offset=".55" stop-color="#a35cf0"/><stop offset="1" stop-color="#ff7a59"/></linearGradient>
+    <linearGradient id="gh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b5bf7"/><stop offset=".55" stop-color="#a35cf0"/><stop offset="1" stop-color="#ff7a59"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#3c328c" flood-opacity=".16"/></filter>
+    <filter id="sh2" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#5b5bf7" flood-opacity=".45"/></filter>
+    <g id="i-bookmark"><path d="M6 4h12v17l-6-4-6 4z"/></g>
+    <g id="i-key"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M16 6l2.5 2.5M14 8l2 2"/></g>
+    <g id="i-clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+    <g id="i-tabs"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 6V4h6v2"/></g>
+    <g id="i-lock"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></g>
+    <g id="i-check"><path d="m5 12.5 4.5 4.5L19 7.5"/></g>
+  </defs>
+
+  <rect x="10" y="10" width="880" height="380" rx="28" fill="#ffffff" stroke="#ecebe6" filter="url(#sh)"/>
+
+  <!-- headline: "Moving you in..." then "Welcome home." -->
+  <g text-anchor="middle" font-size="30" font-weight="800" letter-spacing="-1">
+    <text x="450" y="68" fill="#16161d">Moving you in<tspan fill="url(#gh)">…</tspan>
+      <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.78;.8;.98;1" dur="7s" repeatCount="indefinite"/></text>
+    <text x="450" y="68" fill="#16161d" opacity="0">Welcome <tspan fill="url(#gh)">home</tspan>.
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.8;.82;.97;1" dur="7s" repeatCount="indefinite"/></text>
+  </g>
+
+  <!-- profiles -->
+  <g text-anchor="middle">
+    <circle cx="150" cy="150" r="38" fill="#5b5bf7"/>
+    <text x="150" y="161" font-size="30" font-weight="750" fill="#fff">S</text>
+    <text x="150" y="214" font-size="15" font-weight="700" fill="#16161d">School profile</text>
+    <text x="150" y="233" font-size="12.5" fill="#8a8a96">has everything</text>
+
+    <circle cx="750" cy="150" r="38" fill="#ff7a59">
+      <animate attributeName="r" values="38;38;41;38" keyTimes="0;.7;.85;1" dur="1.3s" repeatCount="indefinite"/></circle>
+    <text x="750" y="161" font-size="30" font-weight="750" fill="#fff">P</text>
+    <text x="750" y="214" font-size="15" font-weight="700" fill="#16161d">Personal profile</text>
+    <text x="750" y="233" font-size="12.5" fill="#8a8a96">feels like home</text>
+  </g>
+
+  <!-- lane -->
+  <path d="M210 150 H690" stroke="#e3e1db" stroke-width="2.5" stroke-dasharray="8 8">
+    <animate attributeName="stroke-dashoffset" from="16" to="0" dur=".6s" repeatCount="indefinite"/></path>
+
+  <!-- flying items -->
+  <g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <g opacity="0"><rect x="-19" y="-19" width="38" height="38" rx="11" fill="url(#g)" stroke="none" filter="url(#sh2)"/><use href="#i-bookmark" transform="translate(-10 -10) scale(.84)"/>
+      <animateMotion path="M210 150 Q450 60 690 150" dur="2.6s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.6s" begin="0s" repeatCount="indefinite"/></g>
+    <g opacity="0"><rect x="-19" y="-19" width="38" height="38" rx="11" fill="url(#g)" stroke="none" filter="url(#sh2)"/><use href="#i-key" transform="translate(-10 -10) scale(.84)"/>
+      <animateMotion path="M210 150 Q450 60 690 150" dur="2.6s" begin=".52s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.6s" begin=".52s" repeatCount="indefinite"/></g>
+    <g opacity="0"><rect x="-19" y="-19" width="38" height="38" rx="11" fill="url(#g)" stroke="none" filter="url(#sh2)"/><use href="#i-clock" transform="translate(-10 -10) scale(.84)"/>
+      <animateMotion path="M210 150 Q450 60 690 150" dur="2.6s" begin="1.04s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.6s" begin="1.04s" repeatCount="indefinite"/></g>
+    <g opacity="0"><rect x="-19" y="-19" width="38" height="38" rx="11" fill="url(#g)" stroke="none" filter="url(#sh2)"/><use href="#i-tabs" transform="translate(-10 -10) scale(.84)"/>
+      <animateMotion path="M210 150 Q450 60 690 150" dur="2.6s" begin="1.56s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.6s" begin="1.56s" repeatCount="indefinite"/></g>
+    <g opacity="0"><rect x="-19" y="-19" width="38" height="38" rx="11" fill="url(#g)" stroke="none" filter="url(#sh2)"/><use href="#i-lock" transform="translate(-10 -10) scale(.84)"/>
+      <animateMotion path="M210 150 Q450 60 690 150" dur="2.6s" begin="2.08s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.6s" begin="2.08s" repeatCount="indefinite"/></g>
+  </g>
+
+  <!-- progress bar -->
+  <rect x="170" y="262" width="560" height="10" rx="5" fill="#f1efea"/>
+  <rect x="170" y="262" width="0" height="10" rx="5" fill="url(#gh)">
+    <animate attributeName="width" values="0;0;560;560;0" keyTimes="0;.08;.78;.97;1" dur="7s" repeatCount="indefinite"/></rect>
+
+  <!-- checklist -->
+  <g font-size="14" font-weight="650">
+    <g transform="translate(46 300)">
+      <rect width="152" height="60" rx="16" fill="#fbfaf8" stroke="#ecebe6"/>
+      <text x="16" y="26" fill="#16161d">Bookmarks</text><text x="16" y="45" font-size="13" font-weight="500" fill="#8a8a96">214</text>
+      <g transform="translate(118 18)"><circle cx="12" cy="12" r="12" fill="#13a46f"/><use href="#i-check" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 4) scale(.67)"/>
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.2;.22;.97;1" dur="7s" repeatCount="indefinite"/></g></g>
+    <g transform="translate(212 300)">
+      <rect width="152" height="60" rx="16" fill="#fbfaf8" stroke="#ecebe6"/>
+      <text x="16" y="26" fill="#16161d">Passwords</text><text x="16" y="45" font-size="13" font-weight="500" fill="#8a8a96">271</text>
+      <g transform="translate(118 18)"><circle cx="12" cy="12" r="12" fill="#13a46f"/><use href="#i-check" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 4) scale(.67)"/>
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.33;.35;.97;1" dur="7s" repeatCount="indefinite"/></g></g>
+    <g transform="translate(378 300)">
+      <rect width="152" height="60" rx="16" fill="#fbfaf8" stroke="#ecebe6"/>
+      <text x="16" y="26" fill="#16161d">History</text><text x="16" y="45" font-size="13" font-weight="500" fill="#8a8a96">9,602 visits</text>
+      <g transform="translate(118 18)"><circle cx="12" cy="12" r="12" fill="#13a46f"/><use href="#i-check" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 4) scale(.67)"/>
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.46;.48;.97;1" dur="7s" repeatCount="indefinite"/></g></g>
+    <g transform="translate(544 300)">
+      <rect width="152" height="60" rx="16" fill="#fbfaf8" stroke="#ecebe6"/>
+      <text x="16" y="26" fill="#16161d">Open tabs</text><text x="16" y="45" font-size="13" font-weight="500" fill="#8a8a96">23</text>
+      <g transform="translate(118 18)"><circle cx="12" cy="12" r="12" fill="#13a46f"/><use href="#i-check" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 4) scale(.67)"/>
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.59;.61;.97;1" dur="7s" repeatCount="indefinite"/></g></g>
+    <g transform="translate(710 300)">
+      <rect width="146" height="60" rx="16" fill="#fbfaf8" stroke="#ecebe6"/>
+      <text x="16" y="26" fill="#16161d">Site logins</text><text x="16" y="45" font-size="13" font-weight="500" fill="#8a8a96">412 sites</text>
+      <g transform="translate(112 18)"><circle cx="12" cy="12" r="12" fill="#13a46f"/><use href="#i-check" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 4) scale(.67)"/>
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.72;.74;.97;1" dur="7s" repeatCount="indefinite"/></g></g>
+  </g>
+</svg>

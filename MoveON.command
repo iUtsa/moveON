@@ -6,7 +6,7 @@ if ! command -v python3 >/dev/null 2>&1; then
   xcode-select --install 2>/dev/null
   exit 1
 fi
-echo "MoveON: follow the dialogs. This window shows progress."
+echo "Opening MoveON… (you can minimise this window)"
 python3 -m moveon "$@"
 status=$?
 echo

@@ -2,168 +2,205 @@
 
 <img src="assets/banner.png" alt="MoveON: every profile can feel like home" width="100%">
 
-<br>
-
-**Your school or work browser profile has everything: passwords, bookmarks, the address bar that finishes your sentences, the tabs you live in.<br>Open a different profile and it's an empty apartment. MoveON moves you in.**
+<h3>Your school or work browser profile has everything.<br>Open a different one and it's an empty apartment.<br>MoveON moves you in, in one click.</h3>
 
 <br>
+
+<a href="https://github.com/iUtsa/moveON/releases/latest/download/MoveON-mac.zip"><img src="assets/btn-mac.png" alt="Download for Mac" width="300"></a>
+<a href="https://github.com/iUtsa/moveON/releases/latest/download/MoveON-extension.zip"><img src="assets/btn-ext.png" alt="Get the browser extension" width="300"></a>
+<a href="#windows--linux"><img src="assets/btn-any.png" alt="Windows and Linux" width="300"></a>
+
+<sub><b>Free</b> · <b>open source</b> · <b>nothing leaves your computer</b> · works with Chrome, Edge, Brave &amp; Chromium</sub>
+
+<br><br>
 
 [![Release](https://img.shields.io/github/v/release/iUtsa/moveON?color=5b5bf7&label=release)](https://github.com/iUtsa/moveON/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ff7a59)](LICENSE)
-![Browsers](https://img.shields.io/badge/works%20with-Chrome%20·%20Edge%20·%20Brave%20·%20Chromium-16161d)
-![No dependencies](https://img.shields.io/badge/dependencies-zero-13a46f)
-
-[**Download**](https://github.com/iUtsa/moveON/releases/latest) · [How it works](#-how-it-works) · [What moves](#-what-moves) · [Privacy](#-privacy--safety) · [FAQ](#-faq)
+![Dependencies](https://img.shields.io/badge/dependencies-zero-13a46f)
+![Platforms](https://img.shields.io/badge/macOS%20·%20Windows%20·%20Linux-16161d)
 
 </div>
 
 <br>
 
-## ✨ Two ways to move
+<div align="center">
+<img src="assets/demo.svg" alt="Animation: bookmarks, passwords, history, tabs and logins flying from a school profile into a personal one" width="100%">
+</div>
+
+<br>
+
+## ✨ What you get
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-### 🖥️ Desktop app
-**Same computer → one click, everything.**
-
-Double-click, pick *from* and *to*, done. Chrome closes for a moment and reopens in your new profile, already feeling like home, **passwords included**.
-
-Best for: *"my school profile has everything, my personal one is empty."*
+### 🔑 Everything, really
+Bookmarks, **passwords**, history, the address bar's suggestions, open tabs, autofill, site logins, theme, New Tab shortcuts.
 
 </td>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-### 🧩 Browser extension
-**Any computer, any Chromium browser.**
+### 🪄 One click
+Pick *from*, pick *to*, press **Move everything**. Watch it fly over. Chrome reopens in your new profile with your tabs back.
 
-Pack up a profile into a file locked with a one-time code. Move in anywhere: another profile, a new laptop, Chrome → Edge or Brave.
+</td>
+<td width="33%" valign="top">
 
-Best for: *new computer, different browser, or no terminal.*
+### ↩️ Zero risk
+Your old profile is only read. The new one is backed up first, so **Undo** puts it back exactly as it was.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### ☁️ Google stuff too
+Docs, Drive, Gmail, Calendar and Contacts: MoveON opens Google's own transfer tools in the right profile, step by step.
+
+</td>
+<td valign="top">
+
+### 🔒 Private by design
+No servers, no accounts, no tracking. Passwords are copied **still encrypted**; MoveON never sees one.
+
+</td>
+<td valign="top">
+
+### 🧩 Anywhere
+New laptop? Different browser? The extension packs your profile into a code-locked file you can open anywhere.
 
 </td>
 </tr>
 </table>
+
+<br>
+
+## 🖥️ The desktop app
+
+**Same computer → one click, everything.** A native Mac window walks you through four steps.
+
+<table>
+<tr>
+<td width="50%"><img src="assets/app-from.png" alt="Step 1: pick the profile that has everything"><br><p align="center"><b>1 · Pick home</b><br><sub>the profile that has everything (it's only read)</sub></p></td>
+<td width="50%"><img src="assets/app-review.png" alt="Step 2: review what's coming along, with real counts"><br><p align="center"><b>2 · Review</b><br><sub>real counts from your profile; switch anything off</sub></p></td>
+</tr>
+<tr>
+<td width="50%"><img src="assets/app-moving.png" alt="Step 3: watch everything fly over"><br><p align="center"><b>3 · Watch it move</b><br><sub>live progress, item by item</sub></p></td>
+<td width="50%"><img src="assets/app-done.png" alt="Step 4: welcome home"><br><p align="center"><b>4 · Welcome home</b><br><sub>confetti, then Google, extensions and Undo in one place</sub></p></td>
+</tr>
+</table>
+
+## 🧩 The browser extension
+
+**Any computer, any Chromium browser.** Pack up a profile into a file locked with a one-time code, then move in anywhere: another profile, a new laptop, Chrome → Edge or Brave.
+
+<table>
+<tr>
+<td width="33%" align="center"><img src="assets/screen-home.png" alt="Pack up or move in"><br><b>Pack up</b><br><sub>in the profile that has everything</sub></td>
+<td width="33%" align="center"><img src="assets/screen-packed.png" alt="Your one-time code"><br><b>Get your code</b><br><sub>a file + a 16-character code</sub></td>
+<td width="33%" align="center"><img src="assets/screen-welcome.png" alt="Welcome home"><br><b>Move in</b><br><sub>pick the file, type the code</sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>Which one should I use?</b></summary>
+<br>
 
 | | 🖥️ Desktop app | 🧩 Extension |
 |---|:---:|:---:|
 | Bookmarks | ✅ | ✅ |
 | Saved passwords | ✅ automatic | ✅ guided, 2 clicks |
-| History & address-bar suggestions | ✅ full (visits, typed searches, learned shortcuts) | ✅ pages |
+| History & address-bar suggestions | ✅ full | ✅ pages |
 | Open tabs, windows & tab groups | ✅ | ✅ |
 | Website logins (stay signed in) | ✅ | ✅ |
 | Autofill, addresses, cards, search engines | ✅ | — |
 | Theme & New Tab shortcuts | ✅ | — |
 | Reading list | — | ✅ |
+| Google Docs, Drive, Gmail, Calendar, Contacts | 🧭 guided | 🧭 guided |
 | Extensions | 🔗 one-click Add list | 🔗 one-click Add list |
-| Works across computers / browsers | — | ✅ |
-| Undo | ✅ exact, byte-for-byte | merges only, never deletes |
+| Across computers / browsers | — | ✅ |
+| Undo | ✅ byte-for-byte | merges only, never deletes |
+
+</details>
 
 <br>
 
 ## 📦 Install
 
-### Desktop app
+### Mac
 
-<details open>
-<summary><b>macOS</b>: no install needed</summary>
+1. **[Download MoveON-mac.zip](https://github.com/iUtsa/moveON/releases/latest/download/MoveON-mac.zip)** and double-click it to unzip.
+2. Drag **MoveON** into your **Applications** folder (optional) and open it.
+3. Pick *from*, pick *to*, press **Move everything**.
 
-1. Download **[MoveON-desktop.zip](https://github.com/iUtsa/moveON/releases/latest/download/MoveON-desktop.zip)** and unzip it.
-2. Double-click **`MoveON.command`**.
-3. Answer four questions. That's it.
-
-> **"Cannot be opened because it is from an unidentified developer"?** That's macOS being careful with anything downloaded that isn't signed with a paid Apple certificate. Allow it once:
-> - **macOS 14 Sonoma and earlier:** right-click `MoveON.command` → **Open** → **Open**.
-> - **macOS 15 Sequoia and later:** double-click it once, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
-> - **Or from Terminal** (any version): `xattr -dr com.apple.quarantine ~/Downloads/MoveON`, then double-click again.
+> **"MoveON can't be opened because it is from an unidentified developer"?** macOS shows this for any free app that isn't registered with Apple's $99/year program. Allow it once:
+> - **macOS 14 Sonoma and earlier:** right-click **MoveON** → **Open** → **Open**.
+> - **macOS 15 Sequoia and later:** open it once, then **System Settings → Privacy & Security** → scroll down → **Open Anyway**.
+> - **Or in Terminal:** `xattr -dr com.apple.quarantine ~/Downloads/MoveON.app`
 >
-> If macOS asks whether Terminal may control Google Chrome, click **OK**. That's how MoveON closes and reopens Chrome for you.
+> If macOS asks whether MoveON may control Google Chrome, click **OK**. That's how it closes and reopens Chrome for you. If you don't have Python 3 yet, MoveON offers to install Apple's free Command Line Tools.
 
-</details>
-
-<details>
-<summary><b>Windows · Linux · power users</b>: one command</summary>
+### Windows & Linux
 
 ```bash
 pipx install git+https://github.com/iUtsa/moveON     # or: pip install git+https://github.com/iUtsa/moveON
-moveon                                                # guided flow in the terminal
+moveon --ui        # the MoveON app, in your browser
+moveon             # or a guided flow right in the terminal
 ```
 
-Needs Python 3.9+. No other dependencies.
-
-</details>
+Needs Python 3.9+. No other dependencies. *(Tip: `--ui` runs in your default browser; if that's the browser you're moving, use the terminal flow, since MoveON has to close the browser while it works.)*
 
 ### Browser extension
 
-1. Download **[MoveON-extension.zip](https://github.com/iUtsa/moveON/releases/latest/download/MoveON-extension.zip)** and unzip it.
+1. **[Download MoveON-extension.zip](https://github.com/iUtsa/moveON/releases/latest/download/MoveON-extension.zip)** and unzip it.
 2. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`) and switch on **Developer mode**.
 3. Click **Load unpacked** and choose the unzipped folder. Pin MoveON to your toolbar.
 4. Do the same in the profile you're moving into.
 
-> A one-click Chrome Web Store listing is on the way. Watch this repo to hear when it lands.
-
-<br>
-
-## 🪄 How it works
-
-### Desktop app
-
-```
- Double-click MoveON  →  Which profile has everything?  →  Move it into which profile?
-                      →  What should come along?        →  Move everything ✓
-```
-
-MoveON closes your browser for a moment (your tabs are kept), copies everything into the new profile, and reopens it there with all your windows back and a welcome page showing what moved.
-
-### Extension
-
-<table>
-<tr>
-<td width="33%" align="center"><img src="assets/screen-home.png" alt="Home screen"><br><b>1 · Pack up</b><br><sub>in the profile that has everything</sub></td>
-<td width="33%" align="center"><img src="assets/screen-packed.png" alt="Your one-time code"><br><b>2 · Get your code</b><br><sub>a file + a 16-character code</sub></td>
-<td width="33%" align="center"><img src="assets/screen-welcome.png" alt="Welcome home"><br><b>3 · Move in</b><br><sub>pick the file, type the code, welcome home</sub></td>
-</tr>
-</table>
-
-<details>
-<summary>More screenshots (choosing items, dark mode)</summary>
-<br>
-<img src="assets/screen-choose.png" alt="Choose what comes along" width="49%"> <img src="assets/screen-inside-dark.png" alt="What's inside, dark mode" width="49%">
-</details>
+> A one-click Chrome Web Store listing is on the way. ⭐ Star or watch the repo to hear when it lands.
 
 <br>
 
 ## 🧳 What moves
 
-| | Desktop app does | Extension does |
-|---|---|---|
-| **Bookmarks** | Copies them exactly. The new profile's old bookmarks are backed up (and come back through sync if it's on). | Merges every folder into the matching place; nothing duplicated. |
-| **Passwords** | Adds them to the new profile's own, with notes. Never decrypted. | Opens the browser's Password Manager for a 2-click export → import. |
-| **History** | Merges every visit, typed search, learned address-bar shortcut and most-visited tile. | Adds every page, oldest first, so recent ones rank highest. |
-| **Tabs** | Reopens all windows exactly as they were. | Reopens windows, pinned tabs and named, coloured tab groups. Background tabs wait until you click them. |
-| **Website logins** | Copies site cookies so you stay signed in. | Same. |
-| **Google sign-in** | 🔒 Left alone in both, so the new profile stays signed in to *its own* Google account. | |
-| **Autofill, cards, addresses** | Merged. Addresses from the old Google account become local ones. | — |
-| **Extensions** | Browsers only let *you* install extensions, so both show a list with an **Add** button for each. | |
+| | How |
+|---|---|
+| **Bookmarks** | Desktop: copied exactly (the new profile's old ones are backed up, and come back through sync if it's on). Extension: merged folder by folder, no duplicates. |
+| **Passwords** | Desktop: added to the new profile's own, notes included, never decrypted. Extension: the browser's Password Manager export → import, 2 clicks. |
+| **History** | Every visit, typed search, learned address-bar shortcut and most-visited tile, so the address bar knows you from the first keystroke. |
+| **Tabs** | All your windows reopen as they were, pinned tabs and tab groups included. |
+| **Website logins** | Site cookies come along, so you stay signed in. **Your Google sign-in is left alone**, so the new profile stays signed in to *its own* account. |
+| **Autofill** | Form entries, addresses, cards and custom search engines. |
+| **Look & feel** | Theme colours, New Tab shortcuts and background, bookmarks bar, pinned extension icons. |
+| **Extensions** | Browsers only let *you* install extensions, so you get a list with an **Add** button for each. |
+
+## ☁️ Google Docs, Drive, Gmail, Calendar & Contacts
+
+These live in your **Google account** on Google's servers, not in the browser profile, so no browser tool can copy them directly. Google has tools that can, and on the Welcome home screen MoveON opens each one **in the right profile**:
+
+| | How it moves |
+|---|---|
+| 📄 **Docs, Sheets, Slides & Drive** | Google's **[Transfer your content](https://takeout.google.com/transfer)** tool copies every file into your new account (made for students leaving school accounts). Or download everything with [Takeout](https://takeout.google.com/). |
+| ✉️ **Gmail** | The same Transfer tool copies your email, labels included. |
+| 📅 **Calendar** | Export from the old account, then import into the new one: two buttons. |
+| 👥 **Contacts** | Export, then import: two buttons. |
+
+> School and work accounts: if your organization turned the Transfer tool off, use Takeout or share the files you need with your new account.
 
 <br>
 
 ## 🔐 Privacy & safety
 
-**Nothing leaves your computer.** No servers, no accounts, no analytics, no network requests. Both tools are short, readable and dependency-free, so you can check.
+**Nothing leaves your computer.** No servers, no accounts, no analytics. The code is short, readable and dependency-free, so you can check.
 
-**Desktop app**
-- 🔒 **Never decrypts anything.** Every profile of one browser on one computer shares the same encryption key, so passwords, cookies and cards are copied *still encrypted* and keep working. MoveON never sees a single password.
-- 👀 **The source profile is read-only.** It's read from temporary copies; not one byte of it changes.
-- ↩️ **Exact undo.** Every file in the new profile is backed up to `~/MoveON-Backups/` before it's touched. *Undo my last move* restores it byte-for-byte.
+- 🔒 **Never decrypts anything.** All profiles of one browser on one computer share the same encryption key, so passwords, cookies and cards are copied *still encrypted* and just work. MoveON never sees a single password.
+- 👀 **Your old profile is read-only.** It's read from temporary copies; not one byte changes.
+- ↩️ **Exact undo.** Every file in the new profile is backed up to `~/MoveON-Backups/` before it's touched. **Undo** restores it byte-for-byte.
 - 🔁 **Safe to run twice.** Merges skip anything already there.
-- 🧬 **Version-aware.** If the two profiles are at different browser versions, MoveON opens both briefly so the browser upgrades them, and never forces a mismatched write.
-
-**Extension**
-- 🔑 **Asks only for what you choose.** No permissions at install time. Each item asks for its permission when you pick it, and you can see exactly why.
-- 🧱 **Locked pack.** The `.moveon` file is compressed and encrypted with **AES-256-GCM**. The key comes from a random 16-character code (~78 bits) through **600,000 rounds of PBKDF2-SHA256**. The code is shown once and never stored.
-- ⚠️ A pack with website logins is as sensitive as being signed in. Keep the file and the code apart, and delete the file when you've moved in. The app reminds you.
+- 🧬 **Version-aware.** If the two profiles are at different browser versions, MoveON lets the browser upgrade both first, and never forces a mismatched write.
+- 🛡️ **Locked-down app.** The desktop window talks only to `127.0.0.1` with a random per-session key, so no website or other program can drive it.
+- 🧱 **Locked packs (extension).** Files are encrypted with **AES-256-GCM**, keyed from a random 16-character code through **600,000 rounds of PBKDF2-SHA256**. The extension asks for each permission only when you pick that item.
 
 <br>
 
@@ -171,38 +208,32 @@ MoveON closes your browser for a moment (your tabs are kept), copies everything 
 
 <details>
 <summary><b>Will this mess up the profile I'm moving from?</b></summary>
-<br>
-No. Both tools only read it. The desktop app even reads from temporary copies.
+<br>No. MoveON only reads it, from temporary copies.
 </details>
 
 <details>
 <summary><b>I moved into the wrong profile. Can I undo?</b></summary>
-<br>
-Desktop app: open MoveON → <b>Undo my last move</b>, or run <code>moveon undo</code>. The profile goes back exactly as it was. Extension: it only ever adds, so remove what you don't want as usual.
+<br>Yes. On the Welcome home screen click <b>Undo this move</b>, or open MoveON later and choose <b>Undo a previous move</b>. The profile goes back exactly as it was.
+</details>
+
+<details>
+<summary><b>Why does Chrome close for a moment?</b></summary>
+<br>Chrome keeps its files open while it runs, so copying them safely needs it closed for a few seconds. Your open tabs are saved, and Chrome reopens in your new profile with them.
 </details>
 
 <details>
 <summary><b>Why can't the extension move passwords by itself?</b></summary>
-<br>
-Browsers deliberately keep saved passwords away from every extension, and that's a good thing. MoveON opens the Password Manager so the export → import takes two clicks. The desktop app moves them automatically and without ever decrypting them.
+<br>Browsers deliberately keep saved passwords away from every extension, which is a good thing. MoveON opens the Password Manager so export → import takes two clicks. The desktop app moves them automatically without ever decrypting them.
 </details>
 
 <details>
 <summary><b>My school or work manages my profile. Does that matter?</b></summary>
-<br>
-MoveON copies <i>your</i> browsing data: bookmarks, history, tabs, logins. Bookmarks and extensions your organization pushes are skipped. Your school's rules still apply to how you use its accounts, and data that lives in the account itself (Drive, Gmail and so on) isn't part of a browser profile.
+<br>MoveON copies <i>your</i> browsing data. Bookmarks and extensions your organization pushes are skipped. Your organization's rules still apply to its accounts, and its admins decide whether Google's Transfer tool is available.
 </details>
 
 <details>
 <summary><b>Which browsers?</b></summary>
-<br>
-Google Chrome, Microsoft Edge, Brave and Chromium (and other Chromium-based browsers through the extension). Desktop app: <code>moveon --browser edge</code>. The guided app on macOS defaults to Chrome.
-</details>
-
-<details>
-<summary><b>The new profile syncs to a Google account. What happens?</b></summary>
-<br>
-Chrome uploads the moved bookmarks, passwords and history to that account, so they follow you everywhere. That's usually exactly what you want.
+<br>Google Chrome, Microsoft Edge, Brave and Chromium. The desktop app shows a switcher when you have more than one.
 </details>
 
 <br>
@@ -210,45 +241,40 @@ Chrome uploads the moved bookmarks, passwords and history to that account, so th
 ## ⌨️ Command line
 
 ```bash
-moveon                                          # guided flow (native dialogs on macOS)
+moveon                                          # the MoveON app (Mac) / guided flow (elsewhere)
 moveon list                                     # profiles + what can move
 moveon move "school@uni.edu" "me@gmail.com" --dry-run    # preview; changes nothing
 moveon move Default "Profile 1"                 # move everything
 moveon move Default "Profile 1" --only passwords,bookmarks,tabs
-moveon move Default "Profile 1" --skip cookies
 moveon undo                                     # restore the destination from its backup
 moveon --browser brave list                     # brave | edge | chromium | chrome
+moveon --classic                                # simple dialogs instead of the app window
 ```
-
-Profiles can be named by folder (`Default`, `Profile 1`), email or display name. Without `pipx`, use `python3 -m moveon …` from the project folder.
 
 <br>
 
 ## 🛠️ Development
 
 ```
-moveon/          desktop app: pure Python standard library
-  browsers.py    find browsers & profiles, quit / relaunch
-  migrate.py     one step per kind of data (merge logic lives here)
-  db.py          SQLite merge helpers
-  backup.py      backups & byte-exact undo
-  snss.py        reads open tabs from session files
-  app.py · cli.py · dialogs.py · welcome.py      the one-click flow
-extension/       Manifest V3 extension: no build step, no dependencies
-  app.html · app.js · app.css                    the whole UI
-  lib/pack.js · lib/unpack.js · lib/crypto.js    collect, apply, seal
-tests/           desktop tests on synthetic profiles built from real Chrome schemas
+moveon/            desktop app: pure Python standard library
+  migrate.py       one step per kind of data (all merge logic)
+  browsers.py      find browsers & profiles, quit / relaunch
+  backup.py        backups & byte-exact undo
+  ui/              the app window: local server + native macOS WebKit window + HTML/CSS/JS
+extension/         Manifest V3 extension: no build step, no dependencies
+packaging/macos/   MoveON.app bundle
+tests/             desktop + app-server tests on synthetic profiles built from real Chrome schemas
 ```
 
 ```bash
-python3 -m unittest discover -s tests -v     # desktop
+python3 -m unittest discover -s tests -v     # desktop + app server
 npm test                                     # extension (Node 18+)
-scripts/build-release.sh                     # → dist/MoveON-desktop.zip, dist/MoveON-extension.zip
+scripts/build-release.sh                     # → dist/MoveON-mac.zip, MoveON-desktop.zip, MoveON-extension.zip
 ```
 
-Open `extension/app.html?screen=home` from any local web server to click through the extension UI in demo mode, with no extension APIs and sample data.
+Both UIs have a demo mode with sample data: serve `moveon/ui/static/` or `extension/app.html` from any local web server and add `?screen=review` (or `moving`, `done` …).
 
-**Ideas welcome:** Web Store listing · signed macOS app · Firefox support · native-messaging bridge so the extension can trigger the full desktop move. Open an issue or PR.
+**Ideas welcome:** Web Store listing · notarized Mac app · Windows app window · Firefox support. Open an issue or PR.
 
 <br>
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "moveon"
-version = "1.0.0"
+version = "1.1.0"
 description = "Move bookmarks, passwords, history, tabs and logins from one browser profile to another, in one click."
 readme = "README.md"
 license = { text = "MIT" }
@@ -29,4 +29,7 @@ Issues = "https://github.com/iUtsa/moveON/issues"
 moveon = "moveon.cli:main"
 
 [tool.setuptools]
-packages = ["moveon"]
+packages = ["moveon", "moveon.ui"]
+
+[tool.setuptools.package-data]
+"moveon.ui" = ["window.js", "static/*"]

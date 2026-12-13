@@ -3,6 +3,7 @@ import { PACKERS } from "./lib/pack.js";
 import { UNPACKERS } from "./lib/unpack.js";
 import { makeCode, seal, unseal, formatCode, normalizeCode, WrongCodeError } from "./lib/crypto.js";
 import { ICONS } from "./lib/icons.js";
+import { GOOGLE_STEPS, GOOGLE_NOTE } from "./lib/google.js";
 
 // Opened as a plain web page (e.g. for screenshots), MoveON runs a harmless demo with sample data.
 const api = globalThis.chrome;
@@ -254,6 +255,16 @@ const SCREENS = {
           </ol>
           <button class="btn soft sm" data-action="openPasswords">Open Password Manager ${icon("external")}</button>
         </div>
+        <div class="card wide">
+          <h2>${icon("doc")} Now bring your Google stuff</h2>
+          <p class="muted" style="margin:0 0 6px">Docs, Drive, Gmail, Calendar and Contacts live in your Google account,
+            not the browser. Google's own tools move them. Steps marked <b>old</b> need you signed in with your old account.</p>
+          ${GOOGLE_STEPS.map((g) => `<div class="ext"><div class="tile">${icon(g.icon)}</div>
+            <div style="flex:1;min-width:0"><b style="display:block">${esc(g.title)}</b><span class="muted" style="font-size:13.5px">${esc(g.sub)}</span></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${g.actions.map((a) =>
+              `<button class="btn ${a.primary ? "primary" : "soft"} sm" data-action="openUrl" data-url="${esc(a.url)}">${esc(a.label)}${a.where === "old" ? " (old)" : ""}</button>`).join("")}</div></div>`).join("")}
+          <p class="muted" style="margin:10px 0 0;font-size:13px">${esc(GOOGLE_NOTE)}</p>
+        </div>
         <div class="card">
           <h2>${icon("shield")} Tidy up</h2>
           <p class="muted" style="margin:0">Delete the <code>.moveon</code> file from your Downloads now that you've moved in.
@@ -279,7 +290,9 @@ function itemToggle(item, count) {
 function progressList(compact = false) {
   const keys = Object.keys(state.progress);
   if (!keys.length) return "";
-  return `<div class="progress" ${compact ? 'style="margin-top:16px"' : ""}>${keys.map((k) => {
+  const finished = keys.filter((k) => ["done", "error"].includes(state.progress[k].status)).length;
+  const meter = compact ? "" : `<div class="meter"><i style="width:${Math.max(4, (100 * finished) / keys.length)}%"></i></div>`;
+  return `${meter}<div class="progress" ${compact ? 'style="margin-top:16px"' : ""}>${keys.map((k) => {
     const p = state.progress[k];
     const st = p.status === "work" ? '<span class="spin"></span>' : p.status === "done" ? icon("check")
       : p.status === "error" ? icon("alert") : "";
@@ -373,6 +386,7 @@ const ACTIONS = {
   },
 
   saveAgain: () => download(),
+  openUrl: (el) => openTab(el.dataset.url),
   copyCode: () => copy(state.code, "Code copied"),
   openPasswords: () => openTab(BROWSER.passwords),
 
@@ -414,7 +428,7 @@ const ACTIONS = {
         setProgress(k, "error", e.message || "Couldn't add this");
       }
     }
-    setTimeout(() => go("welcome"), 600);
+    setTimeout(() => { go("welcome"); confetti(); }, 700);
   },
 
   addExt(el) {
@@ -430,6 +444,35 @@ const ACTIONS = {
     toast("Enjoy your new home ✨");
   },
 };
+
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.getElementById("confetti");
+  const ctx = c.getContext("2d");
+  const dpr = devicePixelRatio || 1;
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+  ctx.scale(dpr, dpr);
+  const colors = ["#5b5bf7", "#a35cf0", "#ff7a59", "#ffb347", "#13a46f", "#0ea5e9"];
+  const parts = Array.from({ length: 160 }, (_, i) => ({
+    x: innerWidth * (i % 2 ? 0.2 : 0.8), y: innerHeight * 0.3,
+    vx: (Math.random() - 0.5) * 15 + (i % 2 ? 3 : -3), vy: -Math.random() * 15 - 5,
+    w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4,
+    color: colors[i % colors.length],
+  }));
+  const end = performance.now() + 3600;
+  (function frame(now) {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of parts) {
+      p.vy += 0.38; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.globalAlpha = Math.max(0, Math.min(1, (end - now) / 900));
+      ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    if (now < end) requestAnimationFrame(frame);
+    else ctx.clearRect(0, 0, innerWidth, innerHeight);
+  })(performance.now());
+}
 
 function download() {
   const a = document.createElement("a");

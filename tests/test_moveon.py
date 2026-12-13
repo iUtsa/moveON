@@ -3,6 +3,8 @@
 Run: python3 -m unittest discover -s tests -v
 """
 
+from __future__ import annotations
+
 import hashlib
 import json
 import sqlite3

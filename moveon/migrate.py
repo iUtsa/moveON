@@ -598,7 +598,10 @@ def version_mismatches(src: Profile, dst: Profile) -> list[str]:
 
 
 def run(browser: Browser, src: Profile, dst: Profile, keys: list[str] | None = None, *, dry_run: bool = False,
-        backup_root: Path = DEFAULT_ROOT, log: Callable[[str], None] = print) -> Result:
+        backup_root: Path = DEFAULT_ROOT, log: Callable[[str], None] = print,
+        on_step: Callable[[str, str, str], None] | None = None) -> Result:
+    """Move the chosen items. on_step(key, status, message) reports live progress
+    (status: "work", then "done", "skipped" or "error")."""
     if src.path.resolve() == dst.path.resolve():
         raise ValueError("Source and destination are the same profile.")
     keys = keys or STEP_KEYS
@@ -612,6 +615,8 @@ def run(browser: Browser, src: Profile, dst: Profile, keys: list[str] | None = N
                 if step.key not in keys:
                     continue
                 log(f"  • {step.title}…")
+                if on_step:
+                    on_step(step.key, "work", "")
                 try:
                     res = StepResult(step, "done", step.run(ctx))
                 except Skip as e:
@@ -619,6 +624,8 @@ def run(browser: Browser, src: Profile, dst: Profile, keys: list[str] | None = N
                 except Exception as e:  # keep going; the backup makes every step undoable
                     res = StepResult(step, "error", f"{type(e).__name__}: {e}")
                 results.append(res)
+                if on_step:
+                    on_step(step.key, res.status, res.message)
                 mark = {"done": "✓", "skipped": "–", "error": "✗"}[res.status]
                 log(f"      {mark} {res.message}")
         finally:

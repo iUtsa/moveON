@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html, body { margin: 0; height: 100%; background: transparent; }
+body { display: grid; place-items: center; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; -webkit-font-smoothing: antialiased; }
+.b { box-sizing: border-box; width: 300px; height: 76px; border-radius: 18px; display: flex; align-items: center; gap: 14px; padding: 0 22px; }
+.b svg { width: 30px; height: 30px; flex: none; }
+.b b { display: block; font-size: 19px; letter-spacing: -.01em; line-height: 1.15; }
+.b span { display: block; font-size: 13px; opacity: .8; margin-top: 2px; }
+.mac { background: #16161d; color: #fff; box-shadow: 0 10px 24px -10px rgba(22,22,29,.6); }
+.ext { background: linear-gradient(135deg, #5b5bf7, #a35cf0 55%, #ff7a59); color: #fff; box-shadow: 0 10px 24px -10px rgba(91,91,247,.7); }
+.any { background: #fff; color: #16161d; border: 1.5px solid #e3e1db; }
+</style></head><body>
+<div id="b"></div>
+<script>
+const kind = new URLSearchParams(location.search).get("kind");
+const s = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const B = {
+  mac: ["mac", s('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M1.5 19.5h21"/>'), "Download for Mac", "MoveON.app · free · 1 MB"],
+  ext: ["ext", s('<path d="M10 4a2 2 0 1 1 4 0v2h4a1 1 0 0 1 1 1v4h-2a2 2 0 1 0 0 4h2v4a1 1 0 0 1-1 1h-4v-2a2 2 0 1 0-4 0v2H6a1 1 0 0 1-1-1v-4h2a2 2 0 1 0 0-4H5V7a1 1 0 0 1 1-1h4z"/>'), "Get the extension", "Chrome · Edge · Brave"],
+  any: ["any", s('<path d="m5 8 5 4-5 4M12 17h7"/>'), "Windows & Linux", "pipx install · Python 3.9+"],
+}[kind];
+document.getElementById("b").outerHTML = `<div class="b ${B[0]}">${B[1]}<div><b>${B[2]}</b><span>${B[3]}</span></div></div>`;
+</script></body></html>

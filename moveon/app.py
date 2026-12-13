@@ -15,26 +15,36 @@ UNDO_ITEM = "↩  Undo my last move"
 
 def perform_move(browser: Browser, src: Profile, dst: Profile, keys: list[str], *, dry_run: bool = False,
                  open_after: bool = True, ask_to_close: Callable[[], None] = lambda: None,
-                 backup_root: Path = backups.DEFAULT_ROOT, log: Callable[[str], None] = print) -> Result:
+                 backup_root: Path = backups.DEFAULT_ROOT, log: Callable[[str], None] = print,
+                 on_event: Callable[..., None] | None = None) -> Result:
+    """on_event(kind, **data) reports progress for a live UI:
+    ("phase", name=closing|updating|moving|opening|done) and ("step", key=, status=, message=)."""
+    emit = on_event or (lambda *a, **k: None)
     if not dry_run:
         if browser.is_running():
             ask_to_close()
+            emit("phase", name="closing")
             log(f"Closing {browser.label} (your tabs are saved)…")
             browser.quit()
         if version_mismatches(src, dst):
+            emit("phase", name="updating")
             log(f"Letting {browser.label} update both profiles first…")
             browser.warm_up([src.dir_name, dst.dir_name])
     elif browser.is_running():
         log(f"(Dry run: {browser.label} is open, so the numbers are approximate.)")
 
     log(f"Moving {src.label}  →  {dst.label}")
-    result = run(browser, src, dst, keys, dry_run=dry_run, backup_root=backup_root, log=log)
+    emit("phase", name="moving")
+    result = run(browser, src, dst, keys, dry_run=dry_run, backup_root=backup_root, log=log,
+                 on_step=lambda key, status, message: emit("step", key=key, status=status, message=message))
 
     if not dry_run:
         log(f"Backup of what {dst.label} had before: {result.backup_dir}")
         if open_after:
+            emit("phase", name="opening")
             log(f"Opening {browser.label} with {dst.label}…")
             browser.launch(dst.dir_name, [result.welcome_page.as_uri()], restore=result.restore_tabs)
+    emit("phase", name="done")
     return result
 
 
