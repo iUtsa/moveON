@@ -1,3 +1,5 @@
+from __future__ import annotations  # `Path | None` below must not crash on Python 3.9
+
 import os
 import sys
 import traceback
