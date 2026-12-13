@@ -71,8 +71,14 @@ Best for: *new computer, different browser, or no terminal.*
 
 1. Download **[MoveON-desktop.zip](https://github.com/iUtsa/moveON/releases/latest/download/MoveON-desktop.zip)** and unzip it.
 2. Double-click **`MoveON.command`**.
-   *First time only:* if macOS says it's from an unidentified developer, **right-click → Open → Open**.
 3. Answer four questions. That's it.
+
+> **"Cannot be opened because it is from an unidentified developer"?** That's macOS being careful with anything downloaded that isn't signed with a paid Apple certificate. Allow it once:
+> - **macOS 14 Sonoma and earlier:** right-click `MoveON.command` → **Open** → **Open**.
+> - **macOS 15 Sequoia and later:** double-click it once, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+> - **Or from Terminal** (any version): `xattr -dr com.apple.quarantine ~/Downloads/MoveON`, then double-click again.
+>
+> If macOS asks whether Terminal may control Google Chrome, click **OK**. That's how MoveON closes and reopens Chrome for you.
 
 </details>
 
