@@ -8,7 +8,6 @@
 
 <br>
 
-[![Tests](https://github.com/iUtsa/moveON/actions/workflows/test.yml/badge.svg)](https://github.com/iUtsa/moveON/actions/workflows/test.yml)
 [![Release](https://img.shields.io/github/v/release/iUtsa/moveON?color=5b5bf7&label=release)](https://github.com/iUtsa/moveON/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ff7a59)](LICENSE)
 ![Browsers](https://img.shields.io/badge/works%20with-Chrome%20·%20Edge%20·%20Brave%20·%20Chromium-16161d)
