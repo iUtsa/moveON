@@ -1,0 +1,9 @@
+{
+  "name": "moveon",
+  "private": true,
+  "type": "module",
+  "description": "Tests and packaging for the MoveON browser extension. The extension itself has no dependencies.",
+  "scripts": {
+    "test": "node --test extension/tests/extension.test.mjs"
+  }
+}

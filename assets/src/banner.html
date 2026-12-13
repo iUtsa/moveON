@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1280px; height: 640px; overflow: hidden; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; color: #16161d;
+  background: #f7f6f3; position: relative; -webkit-font-smoothing: antialiased;
+}
+.glow { position: absolute; inset: 0;
+  background: radial-gradient(38% 60% at 18% 30%, rgba(91,91,247,.22), transparent 70%),
+              radial-gradient(34% 55% at 88% 72%, rgba(255,122,89,.22), transparent 70%); }
+.grid { position: absolute; inset: 0; opacity: .5;
+  background-image: linear-gradient(rgba(22,22,29,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(22,22,29,.045) 1px, transparent 1px);
+  background-size: 40px 40px; mask-image: radial-gradient(70% 70% at 50% 50%, #000, transparent); }
+.wrap { position: relative; display: flex; align-items: center; height: 100%; padding: 0 72px 0 84px; gap: 40px; }
+.left { flex: 1.05; }
+.brand { display: flex; align-items: center; gap: 14px; font-weight: 760; font-size: 26px; letter-spacing: -.02em; }
+.brand svg { width: 48px; height: 48px; }
+h1 { font-size: 66px; line-height: 1.02; letter-spacing: -.04em; font-weight: 800; margin: 30px 0 20px; }
+.grad { background: linear-gradient(135deg, #5b5bf7, #a35cf0 50%, #ff7a59); -webkit-background-clip: text; color: transparent; }
+p { font-size: 22px; color: #5f5f6c; line-height: 1.45; max-width: 520px; }
+.right { flex: 1.1; position: relative; height: 440px; }
+.card { position: absolute; width: 252px; background: #fff; border-radius: 22px; padding: 22px;
+  box-shadow: 0 2px 4px rgba(22,22,29,.04), 0 30px 60px -20px rgba(60,50,140,.30); border: 1px solid #ecebe6; }
+.c1 { left: 0; top: 0; transform: rotate(-3deg); }
+.c2 { right: 0; bottom: 0; transform: rotate(2.5deg); }
+.who { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.av { width: 40px; height: 40px; border-radius: 99px; display: grid; place-items: center; color: #fff; font-weight: 700; }
+.who b { display: block; font-size: 16px; } .who span { font-size: 13px; color: #8a8a96; }
+.row { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 14.5px; border-top: 1px solid #f1efea; }
+.row i { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg,#5b5bf7,#ff7a59); display: grid; place-items: center; }
+.row i svg { width: 15px; height: 15px; stroke: #fff; }
+.row em { margin-left: auto; font-style: normal; color: #8a8a96; font-size: 13px; }
+.empty { height: 168px; border-radius: 14px; border: 2px dashed #e3e1db; display: grid; place-items: center; color: #a5a5b0; font-size: 14px; }
+.arrow { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 64px; height: 64px; border-radius: 22px;
+  display: grid; place-items: center; background: linear-gradient(135deg,#5b5bf7,#ff7a59); box-shadow: 0 18px 36px -12px rgba(91,91,247,.7); z-index: 2; }
+.arrow svg { width: 36px; height: 36px; stroke: #fff; }
+.c2 .row i { background: #13a46f; }
+</style></head>
+<body><div class="glow"></div><div class="grid"></div>
+<div class="wrap">
+  <div class="left">
+    <div class="brand" id="brand"></div>
+    <h1>Every profile can<br>feel like <span class="grad">home</span>.</h1>
+    <p>Move bookmarks, passwords, history, tabs and logins from one browser profile to another, in one click.</p>
+  </div>
+  <div class="right">
+    <div class="card c1">
+      <div class="who"><div class="av" style="background:#5b5bf7">S</div><div><b>School profile</b><span>has everything</span></div></div>
+      <div class="row"><i>BM</i>Bookmarks<em>214</em></div>
+      <div class="row"><i>PW</i>Passwords<em>271</em></div>
+      <div class="row"><i>HI</i>History<em>18k</em></div>
+      <div class="row"><i>TB</i>Open tabs<em>23</em></div>
+      <div class="row"><i>LG</i>Site logins<em>412</em></div>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
+    <div class="card c2">
+      <div class="who"><div class="av" style="background:#ff7a59">P</div><div><b>Personal profile</b><span>feels like home</span></div></div>
+      <div class="row"><i>✓</i>Bookmarks<em>214</em></div>
+      <div class="row"><i>✓</i>Passwords<em>271</em></div>
+      <div class="row"><i>✓</i>History<em>18k</em></div>
+      <div class="row"><i>✓</i>Open tabs<em>23</em></div>
+      <div class="row"><i>✓</i>Site logins<em>412</em></div>
+    </div>
+  </div>
+</div>
+<script type="module">
+import { ICONS } from "../../extension/lib/icons.js";
+document.getElementById("brand").innerHTML = ICONS.logo + "MoveON";
+const map = { BM: "bookmark", PW: "key", HI: "clock", TB: "tabs", LG: "lock" };
+for (const i of document.querySelectorAll(".c1 .row i")) i.innerHTML = ICONS[map[i.textContent]];
+for (const i of document.querySelectorAll(".c2 .row i")) i.innerHTML = ICONS.check;
+</script>
+</body></html>

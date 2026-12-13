@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moveon"
+version = "1.0.0"
+description = "Move bookmarks, passwords, history, tabs and logins from one browser profile to another, in one click."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["chrome", "browser", "profile", "migration", "bookmarks", "passwords", "brave", "edge"]
+classifiers = [
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP :: Browsers",
+  "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/iUtsa/moveON"
+Issues = "https://github.com/iUtsa/moveON/issues"
+
+[project.scripts]
+moveon = "moveon.cli:main"
+
+[tool.setuptools]
+packages = ["moveon"]
