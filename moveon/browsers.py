@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import platform
+import re
 import signal
 import subprocess
 import time
@@ -158,8 +159,9 @@ class Browser:
                            capture_output=True, timeout=30)
         elif SYSTEM == "Windows":
             # Without /F, taskkill asks the browser's windows to close, like clicking ✕.
-            target = ["/PID", str(pid)] if pid > 0 else ["/IM", self.app]
-            subprocess.run(["taskkill", *target], capture_output=True, timeout=30, **NO_WINDOW)
+            targets = self._win_targets(pid)
+            if targets:
+                subprocess.run(["taskkill", *targets], capture_output=True, timeout=30, **NO_WINDOW)
         elif pid > 0:
             os.kill(pid, signal.SIGTERM)
 
@@ -175,12 +177,22 @@ class Browser:
                 sent_term = True
             if SYSTEM == "Windows" and not sent_term and time.time() > deadline - timeout + 15:
                 # Still open: it keeps running in the background (tray) after its windows close.
-                pid = self.running_pid()
-                target = ["/PID", str(pid)] if pid and pid > 0 else ["/IM", self.app]
-                subprocess.run(["taskkill", "/F", "/T", *target], capture_output=True, timeout=30, **NO_WINDOW)
+                targets = self._win_targets(self.running_pid() or -1)
+                if targets:
+                    subprocess.run(["taskkill", "/F", "/T", *targets], capture_output=True, timeout=30, **NO_WINDOW)
                 sent_term = True
             time.sleep(0.5)
         time.sleep(1.5)  # let the last files flush to disk
+
+    def _win_targets(self, pid: int) -> list[str]:
+        """taskkill arguments for this browser. When its main process is unknown, never close every
+        copy of the program by name: MoveON's own window may be that same browser (Edge, usually)."""
+        if pid > 0:
+            return ["/PID", str(pid)]
+        pids = _win_main_pids(self.app, self.user_data_dir, self.custom_dir)
+        if pids is None:  # couldn't list processes: closing by name is all that's left
+            return ["/IM", self.app]
+        return [a for p in pids for a in ("/PID", str(p))]
 
     def launch(self, profile_dir: str, urls: list[str] | tuple = (), restore: bool = False) -> None:
         args = [f"--profile-directory={profile_dir}"]
@@ -251,6 +263,42 @@ def _win_lockfile_held(user_data_dir: Path) -> bool:
         return True
     except OSError:
         return lock.exists()
+
+
+def _win_main_pids(exe: str, user_data_dir: Path, custom_dir: bool) -> list[int] | None:
+    """Main processes of `exe` that use this user data folder, or None if they can't be listed."""
+    try:
+        script = (f"Get-CimInstance Win32_Process -Filter \"Name='{exe}'\" | "
+                  "ForEach-Object { [string]$_.ProcessId + [char]9 + $_.CommandLine }")
+        out = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
+                             capture_output=True, text=True, timeout=30, **NO_WINDOW)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if out.returncode != 0:
+        return None
+    procs = []
+    for line in out.stdout.splitlines():
+        pid, _, cmdline = line.partition("\t")
+        if pid.strip().isdigit():
+            procs.append((int(pid), cmdline))
+    return pick_main_pids(procs, user_data_dir, custom_dir)
+
+
+def pick_main_pids(procs: list[tuple[int, str]], user_data_dir: Path, custom_dir: bool) -> list[int]:
+    """From (pid, command line) pairs, the browser main processes (not helpers) for this folder.
+    Without --user-data-dir a process uses the default folder."""
+    want = os.path.normcase(os.path.abspath(user_data_dir))
+    found = []
+    for pid, cmdline in procs:
+        if "--type=" in cmdline:
+            continue  # renderer, GPU, utility…: their main process is what gets closed
+        m = re.search(r'--user-data-dir=(?:"([^"]+)"|(\S+))', cmdline or "")
+        if m:
+            if os.path.normcase(os.path.abspath(os.path.expandvars(m.group(1) or m.group(2)))) == want:
+                found.append(pid)
+        elif not custom_dir:
+            found.append(pid)
+    return found
 
 
 # Where each browser installs itself under %LOCALAPPDATA% / %ProgramFiles% / %ProgramFiles(x86)%.

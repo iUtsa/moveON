@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "moveon"
-version = "1.2.0"
+version = "1.2.1"
 description = "Move bookmarks, passwords, history, tabs and logins from one browser profile to another, in one click."
 readme = "README.md"
 license = { text = "MIT" }

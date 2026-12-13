@@ -61,6 +61,21 @@ class WindowsTest(unittest.TestCase):
         cmd = run.call_args_list[0][0][0]
         self.assertEqual(cmd, ["taskkill", "/PID", "4242"])  # not "/IM msedge.exe": MoveON's window is Edge too
 
+    def test_quit_with_unknown_pid_spares_moveons_window(self):
+        b = Browser("edge")  # the standard folder, as when moving real Edge profiles
+        moveon_window = Path(os.environ.get("LOCALAPPDATA", "C:/x")) / "MoveON" / "Window"
+        procs = [
+            (100, r'"C:\Edge\msedge.exe" --profile-directory=Default'),                      # the browser to close
+            (101, r'"C:\Edge\msedge.exe" --type=renderer --user-data-dir="C:\elsewhere"'),   # a helper
+            (200, rf'"C:\Edge\msedge.exe" --app=http://127.0.0.1:1/ --user-data-dir={moveon_window}'),  # MoveON
+        ]
+        self.assertEqual(browsers.pick_main_pids(procs, b.user_data_dir, custom_dir=False), [100])
+        self.assertEqual(browsers.pick_main_pids(procs, moveon_window, custom_dir=True), [200])
+        with mock.patch.object(browsers, "_win_main_pids", return_value=[100]):
+            self.assertEqual(b._win_targets(-1), ["/PID", "100"])
+        with mock.patch.object(browsers, "_win_main_pids", return_value=None):
+            self.assertEqual(b._win_targets(-1), ["/IM", "msedge.exe"])  # last resort only
+
     def test_app_window_is_its_own_browser_instance(self):
         cmd = app_window_command("msedge.exe", "http://127.0.0.1:5000/#t=x", Path("W"), screen=(1366, 768))
         self.assertIn("--app=http://127.0.0.1:5000/#t=x", cmd)
