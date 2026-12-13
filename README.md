@@ -8,7 +8,7 @@
 
 <a href="https://github.com/iUtsa/moveON/releases/latest/download/MoveON-mac.zip"><img src="assets/btn-mac.png" alt="Download for Mac" width="300"></a>
 <a href="https://github.com/iUtsa/moveON/releases/latest/download/MoveON-extension.zip"><img src="assets/btn-ext.png" alt="Get the browser extension" width="300"></a>
-<a href="#windows--linux"><img src="assets/btn-any.png" alt="Windows and Linux" width="300"></a>
+<a href="https://github.com/iUtsa/moveON/releases/latest/download/MoveON-windows.zip"><img src="assets/btn-any.png" alt="Windows and Linux" width="300"></a>
 
 <sub><b>Free</b> · <b>open source</b> · <b>nothing leaves your computer</b> · works with Chrome, Edge, Brave &amp; Chromium</sub>
 
@@ -141,7 +141,13 @@ New laptop? Different browser? The extension packs your profile into a code-lock
 >
 > If macOS asks whether MoveON may control Google Chrome, click **OK**. That's how it closes and reopens Chrome for you. If you don't have Python 3 yet, MoveON offers to install Apple's free Command Line Tools.
 
-### Windows & Linux
+### Windows
+
+1. **[Download MoveON-windows.zip](https://github.com/iUtsa/moveON/releases/latest/download/MoveON-windows.zip)**, right-click it → **Extract All** → **Extract**.
+2. In the new **MoveON** folder, double-click **MoveON**. Python comes with it, so there's nothing to install.
+3. If Windows says **"Windows protected your PC"**, click **More info** → **Run anyway** (MoveON isn't in Microsoft's paid signing program).
+
+### Linux (or Windows from the command line)
 
 ```bash
 pipx install git+https://github.com/iUtsa/moveON     # or: pip install git+https://github.com/iUtsa/moveON
