@@ -8,8 +8,9 @@
 
 <a href="https://github.com/iUtsa/moveON/releases/latest/download/MoveON-mac.zip"><img src="assets/btn-mac.png" alt="Download for Mac" width="300"></a>
 <a href="https://github.com/iUtsa/moveON/releases/latest/download/MoveON-extension.zip"><img src="assets/btn-ext.png" alt="Get the browser extension" width="300"></a>
-<a href="https://github.com/iUtsa/moveON/releases/latest/download/MoveON-windows.zip"><img src="assets/btn-any.png" alt="Windows and Linux" width="300"></a>
+<a href="https://github.com/iUtsa/moveON/releases/latest/download/MoveON-windows.zip"><img src="assets/btn-win.png" alt="Download for Windows" width="300"></a>
 
+<sub>On Linux? <a href="#linux-or-windows-from-the-command-line">One command</a>.</sub><br>
 <sub><b>Free</b> · <b>open source</b> · <b>nothing leaves your computer</b> · works with Chrome, Edge, Brave &amp; Chromium</sub>
 
 <br><br>
@@ -78,7 +79,7 @@ New laptop? Different browser? The extension packs your profile into a code-lock
 
 ## 🖥️ The desktop app
 
-**Same computer → one click, everything.** A native Mac window walks you through four steps.
+**Same computer → one click, everything.** An app window on Mac and Windows walks you through four steps.
 
 <table>
 <tr>
@@ -151,8 +152,8 @@ New laptop? Different browser? The extension packs your profile into a code-lock
 
 ```bash
 pipx install git+https://github.com/iUtsa/moveON     # or: pip install git+https://github.com/iUtsa/moveON
-moveon --ui        # the MoveON app, in your browser
-moveon             # or a guided flow right in the terminal
+moveon             # the MoveON app (on Linux: a guided flow in the terminal)
+moveon --ui        # Linux: the MoveON app, in your browser
 ```
 
 Needs Python 3.9+. No other dependencies. *(Tip: `--ui` runs in your default browser; if that's the browser you're moving, use the terminal flow, since MoveON has to close the browser while it works.)*
@@ -247,7 +248,7 @@ These live in your **Google account** on Google's servers, not in the browser pr
 ## ⌨️ Command line
 
 ```bash
-moveon                                          # the MoveON app (Mac) / guided flow (elsewhere)
+moveon                                          # the MoveON app (Mac, Windows) / guided flow (Linux)
 moveon list                                     # profiles + what can move
 moveon move "school@uni.edu" "me@gmail.com" --dry-run    # preview; changes nothing
 moveon move Default "Profile 1"                 # move everything
@@ -266,21 +267,22 @@ moveon/            desktop app: pure Python standard library
   migrate.py       one step per kind of data (all merge logic)
   browsers.py      find browsers & profiles, quit / relaunch
   backup.py        backups & byte-exact undo
-  ui/              the app window: local server + native macOS WebKit window + HTML/CSS/JS
+  ui/              the app: local server + HTML/CSS/JS, in a native macOS window or an Edge app window on Windows
 extension/         Manifest V3 extension: no build step, no dependencies
 packaging/macos/   MoveON.app bundle
+packaging/windows/ MoveON.cmd launcher (the Windows zip bundles Python's official embeddable build)
 tests/             desktop + app-server tests on synthetic profiles built from real Chrome schemas
 ```
 
 ```bash
 python3 -m unittest discover -s tests -v     # desktop + app server
 npm test                                     # extension (Node 18+)
-scripts/build-release.sh                     # → dist/MoveON-mac.zip, MoveON-desktop.zip, MoveON-extension.zip
+scripts/build-release.sh                     # → dist/MoveON-mac.zip, MoveON-windows.zip, MoveON-desktop.zip, MoveON-extension.zip
 ```
 
 Both UIs have a demo mode with sample data: serve `moveon/ui/static/` or `extension/app.html` from any local web server and add `?screen=review` (or `moving`, `done` …).
 
-**Ideas welcome:** Web Store listing · notarized Mac app · Windows app window · Firefox support. Open an issue or PR.
+**Ideas welcome:** Web Store listing · notarized Mac app · signed Windows app · Firefox support. Open an issue or PR.
 
 <br>
 
