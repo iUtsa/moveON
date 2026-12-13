@@ -597,6 +597,10 @@ def version_mismatches(src: Profile, dst: Profile) -> list[str]:
     return out
 
 
+def _locked_by_browser(e: Exception) -> bool:
+    return isinstance(e, PermissionError) or getattr(e, "winerror", None) in (32, 33)  # sharing/lock violation
+
+
 def run(browser: Browser, src: Profile, dst: Profile, keys: list[str] | None = None, *, dry_run: bool = False,
         backup_root: Path = DEFAULT_ROOT, log: Callable[[str], None] = print,
         on_step: Callable[[str, str, str], None] | None = None) -> Result:
@@ -622,7 +626,11 @@ def run(browser: Browser, src: Profile, dst: Profile, keys: list[str] | None = N
                 except Skip as e:
                     res = StepResult(step, "skipped", str(e))
                 except Exception as e:  # keep going; the backup makes every step undoable
-                    res = StepResult(step, "error", f"{type(e).__name__}: {e}")
+                    if dry_run and _locked_by_browser(e):
+                        # Windows locks some files while the browser runs; the move closes it first.
+                        res = StepResult(step, "done", f"Ready to move (counted once {browser.label} closes)")
+                    else:
+                        res = StepResult(step, "error", f"{type(e).__name__}: {e}")
                 results.append(res)
                 if on_step:
                     on_step(step.key, res.status, res.message)

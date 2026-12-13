@@ -91,6 +91,29 @@ class UITest(unittest.TestCase):
         for name in ("icons.js", "google.js"):
             self.assertEqual((STATIC / name).read_text(), (ROOT / "extension" / "lib" / name).read_text(), name)
 
+    # Closing the window/tab ends MoveON; a reload doesn't.
+
+    def bye(self, token):
+        req = urllib.request.Request(self.base + "/api/bye", data=json.dumps({"token": token}).encode())
+        try:
+            with urllib.request.urlopen(req) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            return e.code
+
+    def test_closing_the_page_ends_moveon(self):
+        self.app.bye_grace = 0.3
+        self.assertEqual(self.bye("guess"), 403)
+        self.assertEqual(self.bye(self.app.token), 200)
+        self.assertTrue(self.app.quit.wait(3))
+
+    def test_a_reload_does_not(self):
+        self.app.bye_grace = 0.6
+        self.assertEqual(self.bye(self.app.token), 200)
+        time.sleep(0.1)
+        self.assertEqual(self.call("/api/state")[0], 200)  # the reloaded page checks in
+        self.assertFalse(self.app.quit.wait(1.2))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -4,6 +4,9 @@ import { GOOGLE_STEPS, GOOGLE_NOTE } from "./google.js";
 // The window opens with #t=<token>. Without one (e.g. a screenshot), MoveON runs a demo with sample data.
 const TOKEN = new URLSearchParams(location.hash.slice(1)).get("t");
 const DEMO = !TOKEN;
+// Closing the window (or the browser tab, on Windows/Linux) ends MoveON. A reload comes back within
+// a second, which cancels it.
+if (TOKEN) addEventListener("pagehide", () => navigator.sendBeacon("/api/bye", JSON.stringify({ token: TOKEN })));
 // ?still=1 (demo only) renders the final frame without entrance animations, for screenshots.
 const STILL = DEMO && new URLSearchParams(location.search).has("still");
 if (STILL) document.documentElement.classList.add("still");

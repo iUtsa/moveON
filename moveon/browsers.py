@@ -13,6 +13,9 @@ from pathlib import Path
 
 SYSTEM = platform.system()  # "Darwin", "Windows" or "Linux"
 
+# Keeps console programs (taskkill, …) from flashing a black window when MoveON runs windowless.
+NO_WINDOW = {"creationflags": 0x08000000} if SYSTEM == "Windows" else {}
+
 # key -> (label, {system: (user data dir, app name on macOS / executable elsewhere)})
 KNOWN_BROWSERS = {
     "chrome": ("Google Chrome", {
@@ -120,12 +123,12 @@ class Browser:
     def running_pid(self) -> int | None:
         """PID of the browser using this user data dir, -1 if running but PID unknown, else None."""
         if SYSTEM == "Windows":
-            try:
-                out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {self.app}", "/NH"],
-                                     capture_output=True, text=True, timeout=15).stdout
-            except (OSError, subprocess.SubprocessError):
-                return None
-            return -1 if self.app.lower() in out.lower() else None
+            # Only the browser using *this* folder counts, so MoveON's own window (a separate
+            # browser instance) and other browsers are never mistaken for it.
+            pid = _win_singleton_pid(self.user_data_dir)
+            if pid:
+                return pid
+            return -1 if _win_lockfile_held(self.user_data_dir) else None
         lock = self.user_data_dir / "SingletonLock"
         try:
             target = os.readlink(lock)
@@ -154,7 +157,9 @@ class Browser:
             subprocess.run(["osascript", "-e", f'tell application "{self.app}" to quit'],
                            capture_output=True, timeout=30)
         elif SYSTEM == "Windows":
-            subprocess.run(["taskkill", "/IM", self.app], capture_output=True, timeout=30)
+            # Without /F, taskkill asks the browser's windows to close, like clicking ✕.
+            target = ["/PID", str(pid)] if pid > 0 else ["/IM", self.app]
+            subprocess.run(["taskkill", *target], capture_output=True, timeout=30, **NO_WINDOW)
         elif pid > 0:
             os.kill(pid, signal.SIGTERM)
 
@@ -168,6 +173,12 @@ class Browser:
                 if pid and pid > 0:
                     os.kill(pid, signal.SIGTERM)  # fallback if AppleScript was not allowed
                 sent_term = True
+            if SYSTEM == "Windows" and not sent_term and time.time() > deadline - timeout + 15:
+                # Still open: it keeps running in the background (tray) after its windows close.
+                pid = self.running_pid()
+                target = ["/PID", str(pid)] if pid and pid > 0 else ["/IM", self.app]
+                subprocess.run(["taskkill", "/F", "/T", *target], capture_output=True, timeout=30, **NO_WINDOW)
+                sent_term = True
             time.sleep(0.5)
         time.sleep(1.5)  # let the last files flush to disk
 
@@ -178,14 +189,22 @@ class Browser:
         if restore:
             args.append("--restore-last-session")
         args += list(urls)
-        if SYSTEM == "Darwin":
-            cmd = ["open", "-na", self.app, "--args", *args]
-        elif SYSTEM == "Windows":
-            cmd = ["cmd", "/c", "start", "", self.app, *args]
-        else:
-            cmd = [self.app, *args]
-        subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                         start_new_session=(SYSTEM != "Windows"))
+        if SYSTEM == "Windows":
+            exe = self.executable()
+            if exe:
+                subprocess.Popen([exe, *args], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **NO_WINDOW)
+            else:  # let Windows find it ("App Paths"); never through cmd, which would mangle & in URLs
+                try:
+                    os.startfile(self.app, arguments=subprocess.list2cmdline(args))
+                except TypeError:  # Python 3.9
+                    subprocess.Popen(["cmd", "/c", "start", "", self.app, *args], **NO_WINDOW)
+            return
+        cmd = ["open", "-na", self.app, "--args", *args] if SYSTEM == "Darwin" else [self.app, *args]
+        subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+
+    def executable(self) -> str | None:
+        """Full path of the browser program on Windows (per-user or machine-wide install)."""
+        return _win_executable(self.key, self.app)
 
     def warm_up(self, profile_dirs: list[str], wait: float = 10) -> None:
         """Open each profile briefly so the browser upgrades its databases, then quit."""
@@ -194,6 +213,72 @@ class Browser:
             time.sleep(2)
         time.sleep(wait)
         self.quit()
+
+
+# ---------- Windows helpers ----------
+
+def _win_singleton_pid(user_data_dir: Path) -> int | None:
+    """Every Chromium browser keeps a hidden message window titled with its user data folder
+    (that's how a second launch finds the first). Its owner is the browser's main process."""
+    if SYSTEM != "Windows":
+        return None
+    try:
+        import ctypes
+        from ctypes import wintypes
+        user32 = ctypes.windll.user32
+        user32.FindWindowExW.restype = wintypes.HWND
+        user32.FindWindowExW.argtypes = [wintypes.HWND, wintypes.HWND, wintypes.LPCWSTR, wintypes.LPCWSTR]
+        user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
+        hwnd = user32.FindWindowExW(wintypes.HWND(-3), None, "Chrome_MessageWindow", str(user_data_dir))
+        if not hwnd:
+            return None
+        pid = wintypes.DWORD()
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+        return pid.value or None
+    except (OSError, AttributeError, ValueError):
+        return None
+
+
+def _win_lockfile_held(user_data_dir: Path) -> bool:
+    """A running browser holds "lockfile" open without write sharing; Windows deletes it on exit."""
+    lock = Path(user_data_dir) / "lockfile"
+    if not lock.exists():
+        return False
+    try:
+        with open(lock, "a"):
+            return False  # left over and not in use
+    except PermissionError:
+        return True
+    except OSError:
+        return lock.exists()
+
+
+# Where each browser installs itself under %LOCALAPPDATA% / %ProgramFiles% / %ProgramFiles(x86)%.
+WIN_INSTALL = {"chrome": "Google/Chrome", "brave": "BraveSoftware/Brave-Browser",
+               "edge": "Microsoft/Edge", "chromium": "Chromium"}
+
+
+def _win_executable(key: str, exe: str) -> str | None:
+    bases = [os.environ.get(v) for v in ("LOCALAPPDATA", "PROGRAMFILES", "PROGRAMFILES(X86)", "PROGRAMW6432")]
+    for base in filter(None, bases):
+        path = Path(base) / WIN_INSTALL.get(key, "") / "Application" / exe
+        if path.is_file():
+            return str(path)
+    if key == "chromium":
+        return None  # its exe is also named chrome.exe, so "App Paths" would point at Chrome
+    try:
+        import winreg
+    except ImportError:
+        return None
+    for root in (winreg.HKEY_CURRENT_USER, winreg.HKEY_LOCAL_MACHINE):
+        try:
+            with winreg.OpenKey(root, rf"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\{exe}") as k:
+                path = str(winreg.QueryValue(k, None)).strip('"')
+            if path and Path(path).is_file():
+                return path
+        except OSError:
+            continue
+    return None
 
 
 def _natural(s: str):

@@ -1,0 +1,15 @@
+MoveON for Windows
+==================
+
+Double-click "MoveON" (MoveON.cmd) to open it.
+
+If Windows says "Windows protected your PC", click "More info", then "Run anyway".
+MoveON is free and open source, but it is not registered with Microsoft's paid
+signing program, so Windows doesn't recognise it yet.
+
+Everything MoveON needs is in this folder (including its own copy of Python),
+so there is nothing to install, and you can delete the folder when you're done.
+Your backups stay in the MoveON-Backups folder in your user folder, so Undo
+keeps working.
+
+Source code, help and updates: https://github.com/iUtsa/moveON

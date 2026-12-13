@@ -1,4 +1,5 @@
-"""MoveON's desktop app: a small local web app, shown in a native window on macOS.
+"""MoveON's desktop app: a small local web app, shown in a native window on macOS and in an
+Edge app window (no tabs, no address bar) on Windows.
 
 The page talks to this process over 127.0.0.1 only, with a random per-session token, so
 no other website or program can drive it.
@@ -7,6 +8,7 @@ no other website or program can drive it.
 from __future__ import annotations
 
 import json
+import os
 import secrets
 import subprocess
 import sys
@@ -20,7 +22,7 @@ from urllib.parse import parse_qs, urlparse
 from moveon import __version__
 from moveon import backup as backups
 from moveon.app import perform_move, perform_undo
-from moveon.browsers import KNOWN_BROWSERS, SYSTEM, Browser, Profile
+from moveon.browsers import KNOWN_BROWSERS, NO_WINDOW, SYSTEM, Browser, Profile
 from moveon.migrate import STEPS, run
 
 HERE = Path(__file__).parent
@@ -71,6 +73,8 @@ class MoveONApp:
         self.job: Job | None = None
         self.quit = threading.Event()
         self.window: subprocess.Popen | None = None
+        self.last_seen = time.time()
+        self.bye_grace = 3.0  # seconds a reload has to come back before "page closed" ends MoveON
 
     # ----- data -----
 
@@ -167,6 +171,17 @@ class MoveONApp:
             subprocess.run(["xdg-open", str(path)])
         return {"opened": True}
 
+    def goodbye(self) -> dict:
+        """The page went away. If it doesn't come back (a reload would), MoveON is done."""
+        said = time.time()
+
+        def check():
+            time.sleep(self.bye_grace)
+            if self.last_seen <= said:
+                self.quit.set()
+        threading.Thread(target=check, daemon=True).start()
+        return {"bye": True}
+
     def stop(self) -> dict:
         self.quit.set()
         if self.window and self.window.poll() is None:
@@ -202,6 +217,7 @@ def _handler(app: MoveONApp, port_holder: dict):
             if url.path.startswith("/api/"):
                 if not self._trusted():
                     return self._json(403, {"error": "forbidden"})
+                app.last_seen = time.time()
                 q = parse_qs(url.query)
                 try:
                     if url.path == "/api/state":
@@ -218,15 +234,26 @@ def _handler(app: MoveONApp, port_holder: dict):
             return self._send(200, path.read_bytes(), TYPES.get(path.suffix, "application/octet-stream"))
 
         def do_POST(self):
-            if not self._trusted():
-                return self._json(403, {"error": "forbidden"})
+            path = urlparse(self.path).path
             try:
                 length = min(int(self.headers.get("Content-Length") or 0), 1_000_000)
                 body = json.loads(self.rfile.read(length) or b"{}")
+            except (ValueError, OSError):
+                return self._json(400, {"error": "bad request"})
+            if path == "/api/bye":  # sent by navigator.sendBeacon, which can't add headers
+                host_ok = self.headers.get("Host") == f"127.0.0.1:{port_holder['port']}"
+                if not (host_ok and isinstance(body, dict)
+                        and secrets.compare_digest(str(body.get("token", "")), app.token)):
+                    return self._json(403, {"error": "forbidden"})
+                return self._json(200, app.goodbye())
+            if not self._trusted():
+                return self._json(403, {"error": "forbidden"})
+            app.last_seen = time.time()
+            try:
                 routes = {"/api/preview": app.preview, "/api/move": app.start_move, "/api/undo": app.undo,
                           "/api/open": app.open_link, "/api/reveal": app.reveal_backup,
                           "/api/quit": lambda _b: app.stop()}
-                fn = routes.get(urlparse(self.path).path)
+                fn = routes.get(path)
                 if not fn:
                     return self._json(404, {"error": "not found"})
                 return self._json(200, fn(body))
@@ -264,10 +291,10 @@ def serve(backup_root: Path = backups.DEFAULT_ROOT, browser: str = "chrome", win
         if not shown:
             # No native window available: Safari is on every Mac and is never the browser being moved.
             subprocess.run(["open", "-a", "Safari", url])
+    elif not (window and SYSTEM == "Windows" and _app_window(app, url)):
+        webbrowser.open(url)
     if not shown:
-        if not (window and SYSTEM == "Darwin"):
-            webbrowser.open(url)
-        print(f"MoveON is open in your browser: {url}\nClose it with the ✕ in the app, or press Ctrl+C here.")
+        print(f"MoveON is open: {url}\nClose its window to finish, or press Ctrl+C here.")
         try:
             while not app.quit.wait(0.5):
                 pass
@@ -279,3 +306,46 @@ def serve(backup_root: Path = backups.DEFAULT_ROOT, browser: str = "chrome", win
         app.job.thread.join()  # never leave a profile half-written
     server.shutdown()
     return 0
+
+
+def app_window_command(exe: str, url: str, data_dir: Path, screen: tuple[int, int] | None = None) -> list[str]:
+    """Command that shows MoveON as an app window in a Chromium browser, in its own profile folder:
+    a separate browser instance that moving any profile never closes, and that sees none of your data."""
+    w, h = 1040, 760
+    if screen:
+        w, h = min(w, screen[0] - 40), min(h, screen[1] - 80)
+    cmd = [exe, f"--app={url}", f"--user-data-dir={data_dir}", f"--window-size={w},{h}",
+           "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-sync"]
+    if screen:
+        cmd.append(f"--window-position={max(0, (screen[0] - w) // 2)},{max(0, (screen[1] - h) // 2 - 20)}")
+    return cmd
+
+
+def _screen_size() -> tuple[int, int] | None:
+    try:
+        import ctypes
+        m = ctypes.windll.user32.GetSystemMetrics
+        return (m(0), m(1)) if m(0) and m(1) else None
+    except (OSError, AttributeError):
+        return None
+
+
+def _app_window(app: MoveONApp, url: str) -> bool:
+    """Windows: open the app window with Edge (on every Windows 10/11 PC), else Chrome or Brave."""
+    exe = next(filter(None, (Browser(k).executable() for k in ("edge", "chrome", "brave"))), None)
+    if not exe:
+        return False
+    data_dir = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "MoveON" / "Window"
+    started = time.time()
+    try:
+        app.window = subprocess.Popen(app_window_command(exe, url, data_dir, _screen_size()),
+                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **NO_WINDOW)
+    except OSError:
+        return False
+
+    def watch(proc: subprocess.Popen):
+        proc.wait()
+        if time.time() - started > 8:  # it was open and has been closed (a quick exit = handed to another window)
+            app.quit.set()
+    threading.Thread(target=watch, args=(app.window,), daemon=True).start()
+    return True
