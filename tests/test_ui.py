@@ -89,7 +89,7 @@ class UITest(unittest.TestCase):
 
     def test_static_icons_match_the_extension(self):
         for name in ("icons.js", "google.js"):
-            self.assertEqual((STATIC / name).read_text(), (ROOT / "extension" / "lib" / name).read_text(), name)
+            self.assertEqual((STATIC / name).read_text(encoding="utf-8"), (ROOT / "extension" / "lib" / name).read_text(encoding="utf-8"), name)
 
     # Closing the window/tab ends MoveON; a reload doesn't.
 

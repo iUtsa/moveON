@@ -77,7 +77,8 @@ a, .link { color: var(--brand); cursor: pointer; text-decoration: none; backgrou
 .profile span { display: block; color: var(--muted); font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .profile .go { color: var(--faint); transition: transform .2s, color .2s; }
 .profile:hover .go { color: var(--brand); transform: translateX(3px); }
-.tag { position: absolute; top: -10px; right: 14px; font-size: 11.5px; font-weight: 700; color: #fff; padding: 3px 10px;
+/* .profile .tag: beats `.profile span`, which would grey the label out and turn it into a block */
+.profile .tag { position: absolute; display: inline-block; white-space: nowrap; line-height: 1.5; top: -10px; right: 14px; font-size: 11.5px; font-weight: 700; color: #fff; padding: 3px 10px;
   border-radius: 99px; background: var(--grad); box-shadow: 0 6px 14px -6px rgba(91, 91, 247, .8); }
 .avatar { width: 46px; height: 46px; border-radius: 99px; display: grid; place-items: center; flex: none; color: #fff;
   font-weight: 750; font-size: 19px; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .12), 0 6px 16px -8px currentColor; }

@@ -5,6 +5,7 @@ Run: python3 -m unittest discover -s tests -v
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import sqlite3
@@ -23,11 +24,18 @@ SCHEMAS = Path(__file__).parent / "schemas"
 VERSIONS = {"Login Data": 43, "History": 70, "Web Data": 161, "Cookies": 24, "Shortcuts": 2}
 
 
-def make_db(path: Path, name: str, version: int | None = None) -> sqlite3.Connection:
+@contextlib.contextmanager
+def make_db(path: Path, name: str, version: int | None = None):
+    """Commits and closes on exit: sqlite3's own `with con:` only commits, and Windows can't
+    delete a database that is still open."""
     con = sqlite3.connect(path)
-    con.executescript((SCHEMAS / f"{name.replace(' ', '_')}.sql").read_text())
-    con.execute("INSERT INTO meta (key, value) VALUES ('version', ?)", (str(version or VERSIONS[name]),))
-    return con
+    try:
+        con.executescript((SCHEMAS / f"{name.replace(' ', '_')}.sql").read_text(encoding="utf-8"))
+        con.execute("INSERT INTO meta (key, value) VALUES ('version', ?)", (str(version or VERSIONS[name]),))
+        with con:
+            yield con
+    finally:
+        con.close()
 
 
 def snss_file(tabs: list[tuple[int, int, str, str]]) -> bytes:
